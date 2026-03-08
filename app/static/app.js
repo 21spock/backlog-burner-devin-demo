@@ -109,4 +109,41 @@ async function syncRuns() {
   }
 }
 
+/* ── Triage filter chips ── */
+let activeFilter = null;
+
+function toggleFilter(decision) {
+  if (activeFilter === decision) {
+    clearFilters();
+    return;
+  }
+  activeFilter = decision;
+  applyFilter();
+}
+
+function clearFilters() {
+  activeFilter = null;
+  applyFilter();
+}
+
+function applyFilter() {
+  // update chip visuals
+  document.querySelectorAll('.filter-chip[data-filter]').forEach(function (chip) {
+    chip.classList.toggle('active', chip.dataset.filter === activeFilter);
+  });
+  // show / hide clear button
+  var clearBtn = document.getElementById('clear-filters');
+  if (clearBtn) clearBtn.style.display = activeFilter ? '' : 'none';
+  // filter table rows
+  document.querySelectorAll('#issues-body tr').forEach(function (row) {
+    if (!activeFilter) {
+      row.style.display = '';
+      return;
+    }
+    var badge = row.querySelector('.badge');
+    var match = badge && badge.classList.contains(activeFilter);
+    row.style.display = match ? '' : 'none';
+  });
+}
+
 window.addEventListener('DOMContentLoaded', loadHealth);

@@ -41,6 +41,12 @@
           <h2>Issue backlog</h2>
           <p>Green issues are your safe autonomous lane. Yellow ones need product or repro detail. Red ones stay with senior engineers.</p>
         </div>
+        <div class="filter-bar" id="filter-bar">
+          <button class="filter-chip" data-filter="safe_autonomous" onclick="toggleFilter('safe_autonomous')">Safe autonomous</button>
+          <button class="filter-chip" data-filter="needs_clarification" onclick="toggleFilter('needs_clarification')">Needs clarification</button>
+          <button class="filter-chip" data-filter="senior_review" onclick="toggleFilter('senior_review')">Senior review</button>
+          <button class="filter-chip filter-chip--clear" id="clear-filters" onclick="clearFilters()" style="display:none;">Clear filters</button>
+        </div>
         <table>
           <thead>
             <tr>
