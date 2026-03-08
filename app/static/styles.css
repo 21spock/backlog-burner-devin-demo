@@ -58,6 +58,17 @@ a:hover { text-decoration: underline; }
 .badge.senior_review, .badge.error, .badge.suspended, .badge.launch_error, .badge.sync_error { background: var(--red); color: var(--red-text); }
 .badge.empty { background: var(--gray); color: #cbd5e1; }
 .reason { color: var(--muted); max-width: 460px; line-height: 1.45; }
+.filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.filter-chip {
+  border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 700;
+  background: var(--panel-2); border: 1px solid var(--border); color: var(--muted); cursor: pointer;
+}
+.filter-chip:hover { border-color: #93c5fd; color: var(--text); }
+.filter-chip.active[data-filter="safe_autonomous"] { background: var(--green); color: var(--green-text); border-color: var(--green-text); }
+.filter-chip.active[data-filter="needs_clarification"] { background: var(--yellow); color: var(--yellow-text); border-color: var(--yellow-text); }
+.filter-chip.active[data-filter="senior_review"] { background: var(--red); color: var(--red-text); border-color: var(--red-text); }
+.filter-chip--clear { color: #93c5fd; border-style: dashed; }
+.filter-chip--clear:hover { color: var(--text); }
 .notes ol { color: var(--muted); line-height: 1.75; }
 @media (max-width: 1100px) {
   .metrics { grid-template-columns: repeat(2, 1fr); }
