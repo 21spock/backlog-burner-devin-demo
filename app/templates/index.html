@@ -21,7 +21,8 @@
         <div class="actions">
           <button onclick="importDemoData()">Import demo issues</button>
           <button onclick="runTriage()">Run triage</button>
-          <button class="secondary" onclick="launchLive()">Launch live Devin sessions</button>
+          <button id="btn-launch-live" class="secondary" onclick="launchLive()"{% if not has_devin_key %} disabled title="DEVIN_API_KEY is not configured"{% endif %}>Launch live Devin sessions</button>
+          {% if not has_devin_key %}<span class="helper">Add <code>DEVIN_API_KEY</code> to your <code>.env</code> file and restart the server to enable live launch.</span>{% endif %}
           <button onclick="launchDryRun()">Launch demo Devin sessions</button>
           <button class="secondary" onclick="syncRuns()">Sync runs</button>
         </div>

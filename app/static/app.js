@@ -32,12 +32,15 @@ async function loadHealth() {
     const data = await response.json();
     const el = document.getElementById('health-status');
     if (!el) return;
+    var btn = document.getElementById('btn-launch-live');
     if (data.has_devin_key) {
       el.textContent = 'live Devin launch available';
       el.className = 'badge safe_autonomous';
+      if (btn) btn.disabled = false;
     } else {
       el.textContent = 'demo mode only until DEVIN_API_KEY is set';
       el.className = 'badge needs_clarification';
+      if (btn) btn.disabled = true;
     }
   } catch (err) {
     console.error(err);
@@ -82,6 +85,11 @@ async function launchDryRun() {
 
 async function launchLive() {
   try {
+    var btn = document.getElementById('btn-launch-live');
+    if (btn && btn.disabled) {
+      showMessage('Live launch is disabled because DEVIN_API_KEY is not configured. Add it to your .env file and restart the server.');
+      return;
+    }
     const ids = selectedIssueIds();
     if (!ids.length) {
       showMessage('Select at least one issue first.');
