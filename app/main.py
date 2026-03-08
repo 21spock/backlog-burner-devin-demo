@@ -5,6 +5,7 @@ from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
+from app.config import get_settings
 from app.db import init_db
 from app.routes.api import router as api_router
 from app.services.repository import list_issues, list_runs, summary_metrics
@@ -25,6 +26,7 @@ def on_startup() -> None:
 
 @app.get("/", response_class=HTMLResponse)
 def dashboard(request: Request):
+    settings = get_settings()
     return templates.TemplateResponse(
         request,
         "index.html",
@@ -32,5 +34,6 @@ def dashboard(request: Request):
             "issues": list_issues(),
             "runs": list_runs(),
             "metrics": summary_metrics(),
+            "has_devin_key": bool(settings.devin_api_key),
         },
     )
