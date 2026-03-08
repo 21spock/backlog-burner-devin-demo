@@ -52,9 +52,15 @@ class DevinService:
             self._raise_for_status(response)
             return response.json()
 
+    def _devin_id(self, session_id: str) -> str:
+        """Ensure the session ID has the ``devin-`` prefix required by API v3."""
+        if session_id.startswith("devin-"):
+            return session_id
+        return "devin-{0}".format(session_id)
+
     def get_session_insights(self, session_id: str) -> Dict[str, Any]:
         with httpx.Client(timeout=30.0) as client:
-            response = client.get(self._build_url("/sessions/{0}/insights".format(session_id)), headers=self._headers())
+            response = client.get(self._build_url("/sessions/{0}/insights".format(self._devin_id(session_id))), headers=self._headers())
             self._raise_for_status(response)
             return response.json()
 
